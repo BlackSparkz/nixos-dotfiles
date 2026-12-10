@@ -1,3 +1,7 @@
+configuration {
+click-to-exit: false; 
+}
+
 * {
     background-color: transparent;
     text-color: #fafafa;
