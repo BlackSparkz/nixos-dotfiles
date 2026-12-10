@@ -12,7 +12,7 @@
   ],
 
   "custom/logo": {
-    "format" : "󰣇   Niri",
+    "format" : "Niri",
     "tooltip": true,
     "tooltip-format": "Left click: App launcher\nRight click: Open foot\nMiddle click: Close focused window\nScroll up: Focus column left\nScroll down: Focus column right",
     "on-click": "pkill rofi || rofi -show drun",
