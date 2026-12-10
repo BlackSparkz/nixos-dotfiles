@@ -1,3 +1,7 @@
+configuration {
+click-to-exit: false; 
+}
+
 * {
 font: "Google Sans Flex 12";
 
