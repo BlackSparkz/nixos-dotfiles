@@ -60,6 +60,7 @@ alias tsl='sudo timeshift --list'
 alias timeshift='sudo timeshift-gtk'
 alias gparted='sudo -E gparted'
 alias ff='fastfetch'
+alias nixup='sudo nixos-rebuild switch --upgrade'
 alias plasma='dbus-run-session startplasma-wayland'
 # ==============================
 # Network
@@ -69,7 +70,7 @@ alias bt='bluetui'
 alias gc='git clone'
 alias send='bash ~/.config/Scripts/kde-send.sh'
 
-zoxide init fish | source
+# zoxide init fish | source
 
 set -x VISUAL nvim
 set -x EDITOR nvim

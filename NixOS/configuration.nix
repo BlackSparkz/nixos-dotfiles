@@ -17,11 +17,18 @@
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  console.font = "latarcyrheb-sun32";
+  console = {
+  earlySetup = true;
+  font = "latarcyrheb-sun32";
+  };
+
+  boot.initrd.kernelModules = [ "amdgpu" ];
 
   networking.hostName = "NixOS";
 
   documentation.nixos.enable = false;
+
+  nixpkgs.config.allowUnfree = true;
 
   networking.networkmanager.enable = true;
 
@@ -80,11 +87,15 @@
 
   programs.hyprland.enable = true;
 
+  programs.niri.enable = true;
+
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   environment.systemPackages = with pkgs; [
       neovim
       git
+      librewolf
+      brave-origin
       fastfetch
       awww
       fish
@@ -112,6 +123,7 @@
       vscodium
       efibootmgr
       nwg-look
+      tela-icon-theme
       thunar
       foot
       stow
@@ -121,8 +133,6 @@
       bluez-tools
       bluetui
       playerctl
-      librewolf-bin
-      brave
       wlogout
       btop
       brightnessctl
