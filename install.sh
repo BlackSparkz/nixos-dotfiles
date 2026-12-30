@@ -44,7 +44,7 @@ FEDORA_PKGS=(
   neovim
   kde-connect
   hyprland
-  hyprland-guitils
+  hyprland-guiutils
   niri
   fastfetch
   awww
@@ -84,6 +84,7 @@ FEDORA_PKGS=(
   localsend
   alacritty
   fontconfig
+  kbd
 )
 
 # COPR repos, format: "owner/project" (add yours here)
@@ -179,6 +180,52 @@ if [[ "${DISTRO}" == nixos ]]; then
   log "Rebuilding NixOS"
   sudo nixos-rebuild switch
   ok "NixOS rebuild complete"
+fi
+
+# ── Fedora: system tweaks ─────────────────────────────────────────────────────
+if [[ "${DISTRO}" == fedora ]]; then
+  # persistent TTY font
+  log "Setting console font"
+  if sudo grep -q '^FONT=' /etc/vconsole.conf 2>/dev/null; then
+    sudo sed -i 's/^FONT=.*/FONT="latarcyrheb-sun32"/' /etc/vconsole.conf
+  else
+    echo 'FONT="latarcyrheb-sun32"' | sudo tee -a /etc/vconsole.conf >/dev/null
+  fi
+  sudo dracut -f || warn "dracut failed, early-boot font unchanged"
+  ok "Console font set"
+
+  # default shell
+  log "Setting fish as default shell"
+  FISH_BIN="$(command -v fish)" || die "fish not installed"
+  grep -qxF "${FISH_BIN}" /etc/shells || echo "${FISH_BIN}" | sudo tee -a /etc/shells >/dev/null
+  sudo usermod -s "${FISH_BIN}" "$(id -un)"
+  ok "Default shell: ${FISH_BIN}"
+
+  # firewalld
+  if rpm -q firewalld &>/dev/null; then
+    log "Removing firewalld"
+    sudo systemctl disable --now firewalld || warn "could not stop firewalld"
+    sudo dnf remove -y firewalld
+    ok "firewalld removed"
+  else
+    ok "firewalld not installed"
+  fi
+
+  # kmscon holds the GPU -> Hyprland/niri fail to start from TTY.
+  # Kept last: removing it can kill a session running on the kmscon console.
+  mapfile -t KMSCON_PKGS < <(rpm -qa --qf '%{NAME}\n' 'kmscon*')
+  if (( ${#KMSCON_PKGS[@]} )); then
+    log "Replacing kmscon with getty"
+    sudo systemctl enable getty@tty1.service
+    sudo dnf remove -y "${KMSCON_PKGS[@]}"
+    autovt=/etc/systemd/system/autovt@.service
+    if [[ -L ${autovt} && ! -e ${autovt} ]]; then sudo rm "${autovt}"; fi
+    sudo systemctl daemon-reload
+    ok "kmscon removed"
+    warn "Reboot required"
+  else
+    ok "kmscon not installed"
+  fi
 fi
 
 ok "Install complete"
