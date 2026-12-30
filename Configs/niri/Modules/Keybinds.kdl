@@ -68,6 +68,12 @@ binds {
     Mod+Return {spawn-sh "bash $HOME/.config/Scripts/auto_detect_terminal.sh";}
     Mod+Backslash {spawn-sh "bash $HOME/.config/Scripts/smassh.sh";}
     Mod+Delete {spawn-sh "cliphist wipe";}
+    Control_R {
+      press   { spawn-sh "foot --app-id dashboard -e bash $HOME/.config/Scripts/dashboard.sh"; }
+      release { spawn-sh "pkill -f dashboard.sh"; }
+    }
+
+
 
     XF86AudioRaiseVolume allow-when-locked=true {spawn-sh "wpctl set-volume -l 1.2 @DEFAULT_AUDIO_SINK@ 10%+ && paplay /usr/share/sounds/freedesktop/stereo/audio-volume-change.oga";}
     XF86AudioLowerVolume allow-when-locked=true {spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%- && paplay /usr/share/sounds/freedesktop/stereo/audio-volume-change.oga";}
