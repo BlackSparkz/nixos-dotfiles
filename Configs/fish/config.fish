@@ -8,7 +8,7 @@ abbr --add cat 'bat'
 abbr --add e 'exit'
 abbr --add q 'exit'
 abbr --add reload 'source ~/.config/fish/config.fish ; kitty @ load-config'
-abbr --add ls "eza -1h -s modified -r --icons=always --group-directories-first"
+alias ls "eza -1h -s modified -r --icons=always --group-directories-first"
 abbr --add gnomebackup "dconf dump / > ~/hobbyist-dotfiles/Gnome/gnome-settings-backup.conf && notify-send 'Gnome settings backed up'"
 # alias bip="pacman -Qqe > ~/hobbyist-dotfiles/Configs/installed-pkg/pkglist.txt && echo 'Package names backed up'"
 abbr --add wabot 'cd ~/wa-bot && node --env-file=.env bot.js'
