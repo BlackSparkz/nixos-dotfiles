@@ -3,72 +3,72 @@ set -g fish_greeting ""
 # ==============================
 # Basic
 # ==============================
-alias c='clear'
-alias cat='bat'
-alias e='exit'
-alias q='exit'
-alias reload='source ~/.config/fish/config.fish ; kitty @ load-config'
-alias ls="eza -1h -s modified -r --icons=always --group-directories-first"
-alias gnomebackup="dconf dump / > ~/hobbyist-dotfiles/Gnome/gnome-settings-backup.conf && notify-send 'Gnome settings backed up'"
+abbr --add c 'clear'
+abbr --add cat 'bat'
+abbr --add e 'exit'
+abbr --add q 'exit'
+abbr --add reload 'source ~/.config/fish/config.fish ; kitty @ load-config'
+abbr --add ls "eza -1h -s modified -r --icons=always --group-directories-first"
+abbr --add gnomebackup "dconf dump / > ~/hobbyist-dotfiles/Gnome/gnome-settings-backup.conf && notify-send 'Gnome settings backed up'"
 # alias bip="pacman -Qqe > ~/hobbyist-dotfiles/Configs/installed-pkg/pkglist.txt && echo 'Package names backed up'"
-alias wabot='cd ~/wa-bot && node --env-file=.env bot.js'
+abbr --add wabot 'cd ~/wa-bot && node --env-file=.env bot.js'
 
 # ==============================
 # Navigation
 # ==============================
-alias b='cd ..'
-alias h='cd'
-alias d='cd ~/Downloads'
+abbr --add b 'cd ..'
+abbr --add h 'cd'
+abbr --add d 'cd ~/Downloads'
 
 # ==============================
 # Fedora (dnf)
 # ==============================
-alias dnfup='sudo dnf upgrade --refresh -y'
-alias dnfi='sudo dnf install -y'
-alias dnfr='sudo dnf remove -y'
+abbr --add dnfup 'sudo dnf upgrade --refresh -y'
+abbr --add dnfi 'sudo dnf install -y'
+abbr --add dnfr 'sudo dnf remove -y'
 
 # ==============================
 # Debian based
 # ==============================
-alias aptup='sudo apt update && sudo apt upgrade -y'
-alias apti='sudo apt install -y'
-alias aptr='sudo apt remove -y'
+abbr --add aptup 'sudo apt update && sudo apt upgrade -y'
+abbr --add apti 'sudo apt install -y'
+abbr --add aptr 'sudo apt remove -y'
 
 # ==============================
 # Arch based
 # ==============================
-alias pacup='sudo timeshift --create --comments "Before update" --tags O && yay -Syu --answerclean None --answerdiff None --noconfirm'
-alias paci='yay -S --needed --answerclean None --answerdiff None --noconfirm'
-alias pacs='yay -Ss'
-alias pacr='yay -Rns --noconfirm'
+abbr --add pacup 'sudo timeshift --create --comments "Before update" --tags O && yay -Syu --answerclean None --answerdiff None --noconfirm'
+abbr --add paci 'yay -S --needed --answerclean None --answerdiff None --noconfirm'
+abbr --add pacs 'yay -Ss'
+abbr --add pacr 'yay -Rns --noconfirm'
 
 # ==============================
 # Power control
 # ==============================
-alias logout='loginctl terminate-user $USER'
-alias reboot='systemctl reboot'
-alias off='systemctl poweroff'
-alias suspend='systemctl suspend ; bash ~/.config/hypr/randomwall.sh'
+abbr --add logout 'loginctl terminate-user $USER'
+abbr --add reboot 'systemctl reboot'
+abbr --add off 'systemctl poweroff'
+abbr --add suspend 'systemctl suspend ; bash ~/.config/hypr/randomwall.sh'
 
 # ==============================
 # System
 # ==============================
-alias grubup='sudo grub-mkconfig -o /boot/grub/grub.cfg'
-alias ts='sudo timeshift --create --comments "Manual" --tags O'
-alias tsd='sudo timeshift --delete-all'
-alias tsl='sudo timeshift --list'
-alias timeshift='sudo timeshift-gtk'
-alias gparted='sudo -E gparted'
-alias ff='fastfetch'
-alias nixup='sudo nixos-rebuild switch --upgrade'
-alias plasma='dbus-run-session startplasma-wayland'
+abbr --add grubup 'sudo grub-mkconfig -o /boot/grub/grub.cfg'
+abbr --add ts 'sudo timeshift --create --comments "Manual" --tags O'
+abbr --add tsd 'sudo timeshift --delete-all'
+abbr --add tsl 'sudo timeshift --list'
+abbr --add timeshift 'sudo timeshift-gtk'
+abbr --add gparted 'sudo -E gparted'
+abbr --add ff 'fastfetch'
+abbr --add nixup 'sudo nixos-rebuild switch --upgrade'
+abbr --add plasma 'dbus-run-session startplasma-wayland'
 # ==============================
 # Network
 # ==============================
-alias wifi='nmtui'
-alias bt='bluetui'
-alias gc='git clone'
-alias send='bash ~/.config/Scripts/kde-send.sh'
+abbr --add wifi 'nmtui'
+abbr --add bt 'bluetui'
+abbr --add gc 'git clone'
+abbr --add send 'bash ~/.config/Scripts/kde-send.sh'
 
 set -x VISUAL nvim
 set -x EDITOR nvim
