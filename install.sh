@@ -45,6 +45,7 @@ FEDORA_PKGS=(
   kde-connect
   hyprland
   hyprland-guiutils
+  pulseaudio-utils
   niri
   fastfetch
   awww
