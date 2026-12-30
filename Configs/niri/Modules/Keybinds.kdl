@@ -1,4 +1,7 @@
 binds {
+    Super {
+        release { toggle-overview; }
+    }
     Mod+A {spawn-sh "bash $HOME/.config/Scripts/auto_detect_terminal.sh";}
     Mod+B {spawn "librewolf";}
     Mod+C repeat=false {spawn-sh "pkill cmus || foot --app-id cmus -e cmus";}
