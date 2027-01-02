@@ -58,6 +58,7 @@ FEDORA_PKGS=(
   rofi
   ffmpeg
   hyprlock
+  keepassxc
   libnotify
   mako
   python3
